@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+<rect width="1000" height="700" fill="#f7f8fa"/>
+<rect x="70" y="45" width="860" height="610" rx="18" fill="white" stroke="#222" stroke-width="3"/>
+<rect x="70" y="45" width="860" height="90" rx="18" fill="#e9edf2" stroke="#222" stroke-width="2"/>
+<text x="110" y="100" font-family="Arial" font-size="30" font-weight="bold" fill="#111">Форма фильтра</text>
+<text x="110" y="165" font-family="Arial" font-size="19" fill="#444">Экран 3 / выбор статуса заявки</text>
+
+<text x="130" y="235" font-family="Arial" font-size="22" fill="#111">Выберите статус:</text>
+<rect x="130" y="265" width="700" height="70" rx="8" fill="white" stroke="#555" stroke-width="2"/>
+<circle cx="170" cy="300" r="13" fill="white" stroke="#222" stroke-width="2"/><circle cx="170" cy="300" r="6" fill="#222"/>
+<text x="205" y="308" font-family="Arial" font-size="22" fill="#111">NEW — новые</text>
+<rect x="130" y="350" width="700" height="70" rx="8" fill="white" stroke="#555" stroke-width="2"/>
+<circle cx="170" cy="385" r="13" fill="white" stroke="#222" stroke-width="2"/><text x="205" y="393" font-family="Arial" font-size="22" fill="#111">DONE — обработанные</text>
+<rect x="130" y="465" width="230" height="60" rx="8" fill="#e9edf2" stroke="#222"/><text x="175" y="503" font-family="Arial" font-size="21" fill="#111">Применить</text>
+<rect x="390" y="465" width="210" height="60" rx="8" fill="white" stroke="#222"/><text x="445" y="503" font-family="Arial" font-size="21" fill="#111">Отмена</text>
+
+<line x1="100" y1="570" x2="900" y2="570" stroke="#aaa" stroke-width="2"/>
+<text x="110" y="615" font-family="Arial" font-size="18" fill="#222">Переход: «Применить» → Сводка; «Отмена» → Список.</text>
+</svg>
