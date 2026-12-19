@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Система учёта заявок — W1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#202938;font:16px/1.5 Arial,sans-serif}
+main{max-width:900px;margin:48px auto;padding:28px;background:#fff;border-radius:14px}
+.toolbar{display:flex;gap:12px;align-items:center;margin:20px 0;flex-wrap:wrap}
+button,select{padding:10px 14px;border:1px solid #9aa5b1;border-radius:7px;background:white;font:inherit}
+button{cursor:pointer;background:#263b58;color:white}table{width:100%;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid #dce2e8;text-align:left}th{background:#edf1f5}
+</style></head><body><main>
+<h1>Система учёта заявок — W1</h1>
+<p>Учебный проект W1: просмотр заявок и фильтрация по статусу.</p>
+<div class="toolbar"><label for="statusFilter">Статус:</label>
+<select id="statusFilter"><option value="ALL">Все заявки</option><option value="NEW">NEW — новые</option><option value="DONE">DONE — обработанные</option></select>
+<button id="applyFilter" type="button">Применить фильтр</button></div>
+<table aria-label="Список заявок"><thead><tr><th>ID</th><th>Название</th><th>Статус</th></tr></thead><tbody id="applications"></tbody></table>
+<p id="result" aria-live="polite"></p></main>
+<script>
+const applications=[{id:1,title:"Заявка №1",status:"NEW"},{id:2,title:"Заявка №2",status:"DONE"},{id:3,title:"Заявка №3",status:"NEW"}];
+const tableBody=document.getElementById("applications"),statusFilter=document.getElementById("statusFilter"),result=document.getElementById("result");
+function renderApplications(){
+ const selected=statusFilter.value, visible=selected==="ALL"?applications:applications.filter(x=>x.status===selected);
+ tableBody.replaceChildren();
+ visible.forEach(item=>{const row=document.createElement("tr");[item.id,item.title,item.status].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell)});tableBody.appendChild(row)});
+ result.textContent=visible.length?`Найдено заявок: ${visible.length}`:"Заявок с выбранным статусом нет.";
+}
+document.getElementById("applyFilter").addEventListener("click",renderApplications);renderApplications();
+</script></body></html>
