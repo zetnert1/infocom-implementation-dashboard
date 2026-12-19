@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный статический прототип интерфейса обработки заявок">
+  <title>Сводка — Заявки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">З</span>Заявки · Учебный прототип</a>
+    <nav class="primary-nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="index.html" >Заявки</a></li>
+        <li><a href="create.html" >Новая заявка</a></li>
+        <li><a href="dashboard.html" aria-current="page">Сводка</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+  <div class="page-heading">
+    <div><p class="eyebrow">Рабочее пространство</p><h1>Сводка по заявкам</h1><p class="lead">Краткое представление состояния учебного набора данных.</p></div>
+    <a class="button secondary" href="index.html">← К списку</a>
+  </div>
+  <section class="stats-grid" aria-label="Основные показатели">
+    <article class="panel"><span class="stat-number">4</span><span class="stat-label">Всего заявок</span></article>
+    <article class="panel"><span class="stat-number">2</span><span class="stat-label">Новые (NEW)</span></article>
+    <article class="panel"><span class="stat-number">2</span><span class="stat-label">Выполненные (DONE)</span></article>
+  </section>
+  <section class="panel" aria-labelledby="distribution-title">
+    <h2 id="distribution-title">Распределение по состояниям</h2>
+    <div class="bar-list">
+      <div class="bar-row"><span>NEW</span><div class="bar-track" role="img" aria-label="Новые: 2 из 4"><div class="bar-fill" style="width:50%"></div></div><strong>2</strong></div>
+      <div class="bar-row"><span>DONE</span><div class="bar-track" role="img" aria-label="Выполненные: 2 из 4"><div class="bar-fill" style="width:50%"></div></div><strong>2</strong></div>
+    </div>
+    <p class="meta">Данные демонстрационные и соответствуют четырём записям на экране списка.</p>
+  </section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">Лабораторная работа №5 · Статический HTML/CSS-прототип · Вариант W1</div></footer>
+
+</body>
+</html>
