@@ -1,0 +1,8 @@
+Branches:
+  develop
+* feature/L03-title
+  main
+
+Commit history:
+c2d55bd (main, develop) chore: initialize W1 project
+b364d96 (HEAD -> feature/L03-title) feat(ui): add project title

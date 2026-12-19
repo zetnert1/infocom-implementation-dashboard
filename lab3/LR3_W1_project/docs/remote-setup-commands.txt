@@ -1,0 +1,10 @@
+# Команды после создания общего удалённого репозитория
+git remote add origin <URL_ВАШЕГО_РЕПОЗИТОРИЯ>
+git push -u origin main
+git push -u origin develop
+git push -u origin feature/L03-title
+
+# На Git-площадке открыть MR:
+# source: feature/L03-title
+# target: develop
+# title: feat(ui): add project title
