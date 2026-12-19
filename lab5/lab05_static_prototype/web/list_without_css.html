@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список заявок без CSS — этап 3</title>
+</head>
+<body>
+  <header>
+    <h1>Заявки</h1>
+    <nav aria-label="Основная навигация">
+      <ul>
+        <li><a href="index.html">Оформленный список</a></li>
+        <li><a href="create.html">Новая заявка</a></li>
+        <li><a href="dashboard.html">Сводка</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section aria-labelledby="requests-heading">
+      <h2 id="requests-heading">Список обращений</h2>
+      <p>Этап 3: структурная HTML-разметка без подключения CSS.</p>
+      <form>
+        <p><label for="plain-search">Поиск по заявкам</label>
+        <input id="plain-search" name="search" type="search"></p>
+        <p><label for="plain-status">Состояние</label>
+        <select id="plain-status" name="status">
+          <option>Все состояния</option><option>NEW</option><option>DONE</option>
+        </select></p>
+      </form>
+      <ol>
+        <li>№1 — Не работает вход в личный кабинет — Ирина Смирнова — NEW</li>
+        <li>№2 — Добавить инструкцию по оплате — Павел Орлов — DONE</li>
+        <li>№3 — Ошибка при отправке формы — Мария Волкова — NEW</li>
+        <li>№4 — Уточнить график технических работ — Алексей Ким — DONE</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

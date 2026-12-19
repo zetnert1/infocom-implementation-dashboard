@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный статический прототип интерфейса обработки заявок">
+  <title>Карточка заявки №1 — Заявки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">З</span>Заявки · Учебный прототип</a>
+    <nav class="primary-nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="index.html" >Заявки</a></li>
+        <li><a href="create.html" >Новая заявка</a></li>
+        <li><a href="dashboard.html" >Сводка</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+  <div class="page-heading">
+    <div><p class="eyebrow">Заявка № 1</p><h1>Не работает вход в личный кабинет</h1><p class="lead">Карточка обращения с описанием и текущим состоянием.</p></div>
+    <a class="button secondary" href="index.html">← К списку</a>
+  </div>
+  <div class="detail-grid">
+    <section class="panel" aria-labelledby="description-title">
+      <h2 id="description-title">Описание обращения</h2>
+      <p>После ввода корректного логина и пароля страница возвращает пользователя на форму авторизации. Повторный вход не помогает.</p>
+      <h2>Ожидаемый результат</h2>
+      <p>Пользователь успешно входит в личный кабинет и видит главную страницу.</p>
+      <div class="actions"><a class="button" href="create.html">Создать похожую заявку</a><a class="button secondary" href="index.html">Вернуться к списку</a></div>
+    </section>
+    <aside class="panel" aria-labelledby="properties-title">
+      <h2 id="properties-title">Сведения</h2>
+      <dl class="definition-list">
+        <dt>Номер</dt><dd>№ 1</dd>
+        <dt>Автор</dt><dd>Ирина Смирнова</dd>
+        <dt>Дата создания</dt><dd>12.12.2026</dd>
+        <dt>Состояние</dt><dd><span class="status new">NEW</span></dd>
+        <dt>Ответственный</dt><dd>Не назначен</dd>
+        <dt>Приоритет</dt><dd>Обычный</dd>
+      </dl>
+    </aside>
+  </div>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">Лабораторная работа №5 · Статический HTML/CSS-прототип · Вариант W1</div></footer>
+
+</body>
+</html>

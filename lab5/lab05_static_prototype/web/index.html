@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный статический прототип интерфейса обработки заявок">
+  <title>Список заявок — Заявки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">З</span>Заявки · Учебный прототип</a>
+    <nav class="primary-nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="index.html" aria-current="page">Заявки</a></li>
+        <li><a href="create.html" >Новая заявка</a></li>
+        <li><a href="dashboard.html" >Сводка</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+  <div class="page-heading">
+    <div><p class="eyebrow">Рабочее пространство</p><h1>Заявки</h1><p class="lead">Список обращений и их текущие состояния.</p></div>
+    <a class="button" href="create.html">＋ Создать заявку</a>
+  </div>
+  <section class="panel" aria-labelledby="list-title">
+    <h2 id="list-title">Все обращения</h2>
+    <div class="toolbar">
+      <div class="field search-field">
+        <label for="search">Поиск по заявкам</label>
+        <input id="search" type="search" placeholder="Например, доступ к кабинету">
+      </div>
+      <div class="field filter-field">
+        <label for="status-filter">Состояние</label>
+        <select id="status-filter">
+          <option value="ALL">Все состояния</option>
+          <option value="NEW" selected>Новые (NEW)</option>
+          <option value="DONE">Выполненные (DONE)</option>
+        </select>
+      </div>
+    </div>
+    <p class="meta" id="result-count" aria-live="polite">Показаны 2 из 4 заявок</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">№</th><th scope="col">Тема</th><th scope="col">Автор</th><th scope="col">Состояние</th><th scope="col">Дата</th></tr></thead>
+        <tbody id="request-rows">
+          <tr data-status="NEW"><td>1</td><td><a class="record-title" href="detail.html?id=1">Не работает вход в личный кабинет</a></td><td>Ирина Смирнова</td><td><span class="status new">NEW</span></td><td>12.12.2026</td></tr>
+          <tr data-status="DONE"><td>2</td><td><a class="record-title" href="detail.html?id=2">Добавить инструкцию по оплате</a></td><td>Павел Орлов</td><td><span class="status done">DONE</span></td><td>11.12.2026</td></tr>
+          <tr data-status="NEW"><td>3</td><td><a class="record-title" href="detail.html?id=3">Ошибка при отправке формы</a></td><td>Мария Волкова</td><td><span class="status new">NEW</span></td><td>10.12.2026</td></tr>
+          <tr data-status="DONE"><td>4</td><td><a class="record-title" href="detail.html?id=4">Уточнить график технических работ</a></td><td>Алексей Ким</td><td><span class="status done">DONE</span></td><td>09.12.2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="empty-state" id="empty-state" hidden>По заданным условиям заявки не найдены.</p>
+  </section>
+
+</main>
+<footer class="site-footer"><div class="footer-inner">Лабораторная работа №5 · Статический HTML/CSS-прототип · Вариант W1</div></footer>
+<script>
+  const statusFilter = document.querySelector('#status-filter');
+  const searchInput = document.querySelector('#search');
+  const rows = [...document.querySelectorAll('#request-rows tr')];
+  const count = document.querySelector('#result-count');
+  const empty = document.querySelector('#empty-state');
+  function updateList() {
+    const status = statusFilter.value;
+    const query = searchInput.value.trim().toLocaleLowerCase('ru');
+    let visible = 0;
+    rows.forEach(row => {
+      const statusMatches = status === 'ALL' || row.dataset.status === status;
+      const textMatches = row.textContent.toLocaleLowerCase('ru').includes(query);
+      const show = statusMatches && textMatches;
+      row.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = `Показано ${visible} из ${rows.length} заявок`;
+    empty.hidden = visible !== 0;
+  }
+  statusFilter.addEventListener('change', updateList);
+  searchInput.addEventListener('input', updateList);
+  updateList();
+</script>
+</body>
+</html>
